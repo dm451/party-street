@@ -1,0 +1,12 @@
+{
+  "image": "lpc_dog.png",
+  "frame_w": 32,
+  "frame_h": 32,
+  "frames": 2,
+  "frame_ticks": 16,
+  "stand": 0,
+  "cycle": [
+    0,
+    1
+  ]
+}

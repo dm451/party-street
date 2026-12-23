@@ -1,0 +1,136 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+/><title>Party Street • Logo studies</title>
+<style>
+  body {
+    background: #17142e;
+    color: #fff3d5;
+    font: 16px system-ui;
+    margin: 2vw auto;
+    width: 94%;
+    max-width: 1500px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 24px;
+    margin: 0;
+  }
+  button {
+    font: inherit;
+    font-weight: bold;
+    color: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+  button.selected {
+    background: #ffce5a;
+    color: #17142e;
+  }
+  main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+    gap: 18px;
+  }
+  main button {
+    text-align: left;
+    padding: 0;
+  }
+  img {
+    width: 100%;
+    display: block;
+    margin-bottom: 6px;
+    border-radius: 5px;
+  }
+  b {
+    color: #ffce5a;
+    margin-right: 10px;
+  }
+  dialog {
+    background: #17142e;
+    color: inherit;
+    border: 0;
+    width: min(800px, 90vw);
+  }
+  dialog::backdrop {
+    background: #000c;
+  }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+</style>
+<header>
+  <h1>Party Street / Logo studies</h1>
+  <nav>
+    <button>Cuenca</button><button>Departures</button
+    ><button>Bush highway</button>
+  </nav>
+</header>
+<main></main>
+<dialog>
+  <img alt="Title preview" />
+  <footer>
+    <button onclick="show(i - 1)">←</button><strong></strong
+    ><button onclick="show(i + 1)">→</button
+    ><button onclick="modal.close()">Close</button>
+  </footer>
+</dialog>
+<script>
+  const names = [
+      "Confetti",
+      "Street signs",
+      "Brush script",
+      "Turbo",
+      "Treasure",
+      "Marquee",
+    ],
+    modal = document.querySelector("dialog");
+  let i = 0,
+    scene = 0;
+  function show(n) {
+    i = (n + 6) % 6;
+    modal.querySelector("img").src = i + 1 + "-" + scene + ".png";
+    modal.querySelector("strong").textContent = i + 1 + "  " + names[i];
+    if (!modal.open) modal.showModal();
+  }
+  function render(k) {
+    scene = k;
+    document.querySelectorAll("nav button").forEach((b, j) => {
+      b.classList.toggle("selected", j === k);
+      b.onclick = () => render(j);
+    });
+    document.querySelector("main").innerHTML = names
+      .map(
+        (name, j) =>
+          '<button onclick="show(' +
+          j +
+          ')"><img src="' +
+          (j + 1) +
+          "-" +
+          scene +
+          '.png" alt=""><b>0' +
+          (j + 1) +
+          "</b>" +
+          name +
+          "</button>",
+      )
+      .join("");
+  }
+  render(0);
+  onkeydown = (e) => {
+    if (modal.open && ["ArrowLeft", "ArrowRight"].includes(e.key))
+      show(i + (e.key === "ArrowRight" ? 1 : -1));
+  };
+</script>

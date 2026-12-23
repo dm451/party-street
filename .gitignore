@@ -1,0 +1,11 @@
+/dist
+.env
+.DS_Store
+*.tmp
+.env.pixellab
+
+__pycache__/
+/desktop/node_modules/
+/releases/
+/public/
+.env.cloudflare

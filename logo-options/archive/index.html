@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Party Street · Logo archive</title>
+<style>
+body{background:#141226;color:#fff6db;font:16px system-ui;margin:4vw auto;width:92%;max-width:1350px}h2{margin:2em 0 .6em}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:22px}a{color:#ffcc64;text-decoration:none}a:hover{text-decoration:underline}img{width:100%;aspect-ratio:5/3;object-fit:contain;background:#231e39;display:block;margin-bottom:9px;border-radius:6px}img.sprite{image-rendering:pixelated;object-fit:contain}dialog{background:#231e39;color:white;border:0;padding:16px;width:min(90vw,120vh);border-radius:10px}dialog::backdrop{background:#090718ea}footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}strong{flex:1}button{background:#ffcf62;border:0;padding:8px 14px;border-radius:4px;font:inherit;cursor:pointer}
+</style>
+<h1>Party Street · Logo archive</h1>
+Select a design to enlarge it. Use ← and → to compare, or Esc to return. <a href="../index.html">See the six studies on three backgrounds</a>
+<dialog><img alt=""><footer><button onclick="show(i-1)">←</button><strong></strong><button onclick="show(i+1)">→</button><a target="_blank">Original PNG</a><button onclick="d.close()">Close</button></footer></dialog>
+<script>
+const d=document.querySelector('dialog'), all=[]
+let i=0
+function group(title,items){
+ const h=document.createElement('h2'),s=document.createElement('section')
+ h.textContent=title
+ document.body.append(h,s)
+ for(const [name,path,sprite] of items){
+ const a=document.createElement('a'),img=new Image(),n=all.length
+ img.src=a.href=path;img.alt=name;img.loading='lazy';if(sprite)img.className='sprite'
+ a.append(img,name);s.append(a);all.push(a)
+ a.onclick=e=>{e.preventDefault();show(n)}
+ }}
+function show(n){
+ i=(n+all.length)%all.length
+ const a=all[i]
+ d.querySelector('img').src=d.querySelector('a').href=a.href
+ d.querySelector('img').className=a.firstChild.className
+ d.querySelector('strong').textContent=a.textContent
+ if(!d.open)d.showModal()
+}
+onkeydown=e=>{if(d.open&&['ArrowLeft','ArrowRight'].includes(e.key))show(i+(e.key==='ArrowLeft'?-1:1))}
+group('Street signs',[
+ ['PixelLab · city street (current)','city2.png',1],
+ ['PixelLab · city street first pass','city.png',1],
+ ['PixelLab · lantern','lantern.png',1],
+ ['PixelLab · red and teal','red-teal-final.png',1],
+ ['PixelLab · red and teal first pass','red-teal.png',1],
+ ['Red and green · previous title','../../dist/screenshots/01_title_cuenca.png'],
+ ['Green · retired scripted version','green.png'],
+ ['PixelLab · slim post','sign.png',1],['PixelLab · boards only','boards.png',1],
+ ['PixelLab · flared post','title_logo.png',1],['Flared post menu','01_title_cuenca.png']])
+group('Earlier lettering',['Confetti','Street signs','Brush script','Turbo','Treasure','Marquee'].map((x,k)=>[x,'../'+(k+1)+'-0.png']))
+group('Early screens and saved logo files',[
+ ['Cuenca · single line','early.png'],['Night skyline','../../dist/screenshots/01-title.png'],
+ ['Street signs · handoff','../../dist/pixel-art-handoff/sheets/title_logo.png',1],['Street signs · red and green backup','../../assets/party-street/sheets-backup-lpc/title_logo.png',1]])
+group('Full title-screen concepts',['Cuenca at sunset','The whole journey','Perth after dark','Departures','McMartin pizza','The dungeon','Bush highway','Travel scrapbook','Trap garden','Pocket goat'].map((x,k)=>[x,'../../title-concepts/'+String(k+1).padStart(2,'0')+'.png']))
+</script>

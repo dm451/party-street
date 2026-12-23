@@ -1,0 +1,12 @@
+{
+  "image": "lpc_giant_goat.png",
+  "frame_w": 64,
+  "frame_h": 64,
+  "frames": 2,
+  "frame_ticks": 24,
+  "stand": 0,
+  "cycle": [
+    0,
+    1
+  ]
+}

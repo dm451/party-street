@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+# Playwright's Python extension needs libstdc++ on NixOS.
+for lib in /nix/store/*zlib*/lib/libz.so.1 /nix/store/*gcc*/lib/libstdc++.so.6; do
+    if [[ -f "$lib" ]]; then export LD_LIBRARY_PATH="$(dirname "$lib"):${LD_LIBRARY_PATH:-}"; fi
+done
+exec uv run playtest.py

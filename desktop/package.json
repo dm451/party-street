@@ -1,0 +1,15 @@
+{
+  "name": "party-street-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node package.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "plist": "file:./plist-compat"
+  },
+  "overrides": {
+    "plist": "$plist"
+  }
+}

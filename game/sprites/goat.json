@@ -1,0 +1,18 @@
+{
+  "image": "creature_goat.png",
+  "frame_w": 32,
+  "frame_h": 32,
+  "frames": 8,
+  "frame_ticks": 6,
+  "stand": 0,
+  "cycle": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

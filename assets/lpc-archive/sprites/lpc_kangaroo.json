@@ -1,0 +1,12 @@
+{
+  "image": "lpc_kangaroo.png",
+  "frame_w": 48,
+  "frame_h": 48,
+  "frames": 2,
+  "frame_ticks": 22,
+  "stand": 0,
+  "cycle": [
+    0,
+    1
+  ]
+}

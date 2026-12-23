@@ -1,0 +1,25 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Party Street • Title concepts</title>
+<style>
+*{box-sizing:border-box}body{background:#15131c;color:#faf4e5;font:16px system-ui;margin:4vw auto;width:92%;max-width:1640px}h1{font-size:clamp(30px,4vw,64px);letter-spacing:-.05em;margin:0}p{color:#cbc3d9;margin:8px 0 32px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:32px 22px}button{background:none;border:none;font:inherit;font-weight:600;color:inherit;padding:0;cursor:pointer;text-align:left}button:hover,b{color:#ffc16a}b{margin-right:14px;font-variant-numeric:tabular-nums}img{display:block;width:100%;aspect-ratio:5/3;margin-bottom:10px;border-radius:6px}dialog{background:#15131c;color:inherit;border:none;border-radius:12px;width:min(840px,96vw,140vh);padding:20px}dialog::backdrop{background:#07060bec}footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:#ffc16a}
+</style>
+<h1>Party Street</h1><p>Ten title screens · Select a design to preview it at up to 800 × 480. Use ← and → to compare.</p>
+<main></main><dialog><img alt="Selected title screen"><footer><button onclick="showDesign(current-1)">←</button><strong></strong><button onclick="showDesign(current+1)">→</button><a target="_blank">Original PNG</a><button onclick="viewer.close()">Close</button></footer></dialog>
+<script>
+const names=["Cuenca at sunset","The whole journey","Perth after dark","Departures","McMartin pizza","The dungeon","Bush highway","Travel scrapbook","Trap garden","Pocket goat"],viewer=document.querySelector('dialog')
+let current=0
+function number(i){return String(i+1).padStart(2,'0')}
+function showDesign(i){
+ current=(i+10)%10
+ viewer.querySelector('img').src=viewer.querySelector('a').href=number(current)+'.png'
+ viewer.querySelector('strong').textContent=number(current)+'  '+names[current]
+ if(!viewer.open)viewer.showModal()
+}
+names.forEach((name,i)=>{
+ const button=document.createElement('button')
+ button.innerHTML='<img alt="" src="'+number(i)+'.png"><b>'+number(i)+'</b>'+name
+ button.onclick=()=>showDesign(i)
+ document.querySelector('main').append(button)
+})
+onkeydown=e=>{if(viewer.open&&['ArrowLeft','ArrowRight'].includes(e.key))showDesign(current+(e.key==='ArrowLeft'?-1:1))}
+</script></html>

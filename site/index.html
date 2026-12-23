@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Party Street • The Video Game</title>
+    <meta name="description" content="Someone is selling the secret McMartin recipe. A short pixel art adventure about old friends. Play free in your browser, or download it for Mac, Windows, and Linux." />
+    <meta property="og:title" content="Party Street • The Video Game" />
+    <meta property="og:description" content="Someone is selling the secret McMartin recipe. Hunt them down. Play it free in your browser." />
+    <meta property="og:image" content="https://partystreetgame.party/img/share.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#100e23" />
+    <link rel="icon" href="img/icon.png" />
+    <link rel="preload" href="fonts/PartyStreet.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="hero.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <canvas class="scene" aria-hidden="true"></canvas>
+      <img class="logo pixel" src="img/logo.png" width="138" height="78" alt="Party Street" />
+      <div class="dialogue">
+        <p class="say">Someone is selling the secret McMartin recipe! Hunt them down, rescue Party Street from ignominy, and save its legacy.</p>
+        <div class="actions">
+          <a class="btn" href="play/">Play in your browser <span aria-hidden="true">→</span></a>
+          <a class="btn alt" href="#download">Download</a>
+        </div>
+        <p class="hint fine">Free • Mac, Windows, and Linux • Best with a keyboard or controller</p>
+      </div>
+    </header>
+
+    <div class="street">
+      <div class="cast" role="img" aria-label="Gianni, Dylan, Mary, and Missy walking toward you">
+        <span class="friend" style="--row: 0"><i></i></span>
+        <span class="friend" style="--row: 1"><i></i></span>
+        <span class="friend" style="--row: 2"><i></i></span>
+        <span class="friend" style="--row: 3"><i></i></span>
+      </div>
+    </div>
+
+    <main>
+      <section class="story" aria-labelledby="story">
+        <div>
+          <h2 id="story">The McMartin recipe is out there</h2>
+          <p>Dylan and Gianni are mid-pizza when Mary calls with bad news: someone is selling the secret recipe and making millions.</p>
+          <p>Party Street is a short adventure about old friends, bad decisions, and pesto. It starts in Cuenca, Ecuador, and gets out of hand from there.</p>
+        </div>
+        <figure class="frame">
+          <img class="pixel" src="img/story.png" width="800" height="480" alt="Mary on the phone: This is serious. Someone is selling the McMartin recipe and making millions!" loading="lazy" />
+        </figure>
+      </section>
+
+      <section id="download" aria-labelledby="dl">
+        <h2 id="dl">Download</h2>
+        <p class="lede">The same game as an app. It runs offline and keeps its own save. Unzip it and keep the files together.</p>
+        <div class="downloads">
+          <a class="dl" href="https://github.com/dm451/party-street/releases/latest/download/party-street-windows.zip">
+            <strong>Windows</strong><span class="fine">64-bit • 228 MB</span><em>Download ↓</em>
+          </a>
+          <a class="dl" href="https://github.com/dm451/party-street/releases/latest/download/party-street-mac-apple-silicon.zip">
+            <strong>Mac</strong><span class="fine">Apple Silicon (M1 and newer) • 187 MB</span><em>Download ↓</em>
+          </a>
+          <a class="dl" href="https://github.com/dm451/party-street/releases/latest/download/party-street-mac-intel.zip">
+            <strong>Mac</strong><span class="fine">Intel • 192 MB</span><em>Download ↓</em>
+          </a>
+          <a class="dl" href="https://github.com/dm451/party-street/releases/latest/download/party-street-linux.zip">
+            <strong>Linux</strong><span class="fine">64-bit • 191 MB</span><em>Download ↓</em>
+          </a>
+        </div>
+        <div class="notes">
+          <p class="note fine"><b>Windows says "Windows protected your PC"?</b> The app isn't signed. Click <i>More info</i>, then <i>Run anyway</i>.</p>
+          <p class="note fine"><b>Mac won't open it?</b> Try opening it once, then go to <i>System Settings › Privacy &amp; Security</i> and click <i>Open Anyway</i>.</p>
+          <p class="note fine"><b>Linux:</b> unzip, then run <code>Party Street</code> from the folder.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="controls">
+        <h2 id="controls">Controls</h2>
+        <p class="lede">Plug in an Xbox-style controller and press any button to switch over. Your progress saves as you go.</p>
+        <table class="controls">
+          <thead><tr><th>Action</th><th>Keyboard</th><th>Controller</th></tr></thead>
+          <tbody>
+            <tr><td>Move or steer</td><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>D-pad or left stick</td></tr>
+            <tr><td>Talk, interact, or attack</td><td><kbd>Z</kbd>, <kbd>Space</kbd>, or <kbd>Enter</kbd></td><td><kbd>A</kbd></td></tr>
+            <tr><td>Run, dash, brake, or speed up dialogue</td><td><kbd>X</kbd> or <kbd>Shift</kbd></td><td><kbd>B</kbd></td></tr>
+            <tr><td>Map</td><td>Hold <kbd>C</kbd></td><td>Hold <kbd>X</kbd></td></tr>
+            <tr><td>Pause</td><td><kbd>Esc</kbd></td><td>Menu</td></tr>
+            <tr><td>Sound or fullscreen</td><td><kbd>M</kbd> or <kbd>F</kbd></td><td>Settings menu</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made by friends, for friends. Built on the Hunny engine.</p>
+      <p>Pixel art includes work from the Liberated Pixel Cup community. <a href="credits/">Art credits</a></p>
+    </footer>
+  </body>
+</html>

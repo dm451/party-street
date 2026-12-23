@@ -1,0 +1,21 @@
+# Party Street on the home server: the Hunny engine image with this repo's game
+# folder mounted as its project. Everything agents and the editor change lands
+# in ./game, ready to commit.
+#
+# The image comes from the engine repo. Build it once per engine version:
+#   podman build -t hunny-party-street -f Containerfile <path to the hunny party-street worktree>
+# then:  podman compose up -d
+services:
+  hunny:
+    image: ${HUNNY_IMAGE:-hunny-party-street:latest}
+    container_name: party-street
+    restart: unless-stopped
+    ports:
+      - "7779:7777"
+    environment:
+      # Set this (in a .env file next to this one) whenever the port is
+      # reachable by anyone but you. The editor and /mcp both require it then.
+      HUNNY_TOKEN: ${HUNNY_TOKEN:-}
+    volumes:
+      - ./game:/data/game
+      - ./dist:/data/dist

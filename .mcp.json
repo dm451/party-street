@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hunny": {
+      "type": "http",
+      "url": "http://localhost:7781/mcp"
+    }
+  }
+}

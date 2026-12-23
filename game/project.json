@@ -1,0 +1,46 @@
+{
+  "name": "Party Street: The Video Game",
+  "width": 816,
+  "height": 624,
+  "tile_size": 32,
+  "start": {
+    "map": "home",
+    "x": 8,
+    "y": 10,
+    "dir": "up"
+  },
+  "player": {
+    "sprite": "dylan",
+    "walk_ticks": 16,
+    "run_ticks": 8
+  },
+  "vars": {},
+  "font": {
+    "image": "font.png",
+    "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u2018\u2019\u201c\u201d\u2014\u2013\u2026\u00e9\u00e8\u00e0\u00e1\u00ed\u00f3\u00fa\u00f1\u00fc\u00f6\u00e4\u00e7\u00c9\u00bf\u00a1\u00b0",
+    "spacing": 1,
+    "space": 7,
+    "line_height": 36
+  },
+  "window": {
+    "skin": "window.png",
+    "opacity": 235,
+    "lines": 4,
+    "padding": 18,
+    "margin": 0
+  },
+  "busts": {
+    "Dylan": {
+      "image": "dylan_bust.png",
+      "side": "left"
+    },
+    "Gianni": {
+      "image": "gianni_bust.png",
+      "side": "right"
+    },
+    "Mary": {
+      "image": "mary_bust.png",
+      "side": "right"
+    }
+  }
+}

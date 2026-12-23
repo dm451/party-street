@@ -1,0 +1,10 @@
+{
+  "name": "party-street-plist-compat",
+  "private": true,
+  "version": "1.0.0",
+  "exports": "./index.js",
+  "type": "module",
+  "dependencies": {
+    "plist-modern": "npm:plist@5.0.1"
+  }
+}

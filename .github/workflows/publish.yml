@@ -1,0 +1,115 @@
+# Every push: build, playtest, and publish the website to Cloudflare Pages.
+# Every v* tag: also package the desktop apps and attach them to a GitHub release.
+#   git tag v1.1 && git push origin v1.1
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type == 'branch' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install just and ffmpeg
+        run: |
+          uv tool install rust-just
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - run: just site
+      - name: Playtest the whole route
+        run: CHROMIUM="$(command -v google-chrome)" ./test-browser
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: public
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: github.ref_type == 'tag'
+        with:
+          name: game
+          path: dist/Party Street.zip
+          compression-level: 0
+          retention-days: 7
+
+  website:
+    needs: build
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: public
+      - name: Deploy to Cloudflare Pages
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::No CLOUDFLARE_API_TOKEN secret, so the website was not deployed."
+            exit 0
+          fi
+          npx --yes wrangler@4 pages deploy public --project-name party-street --branch main
+
+  desktop:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        include:
+          - { target: win32-x64, name: windows }
+          - { target: darwin-arm64, name: mac-apple-silicon }
+          - { target: darwin-x64, name: mac-intel }
+          - { target: linux-x64, name: linux }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: game
+          path: dist
+      - run: npm ci --ignore-scripts && npm run build -- ${{ matrix.target }}
+        working-directory: desktop
+      - run: mv "releases/Party Street-${{ matrix.target }}.zip" "party-street-${{ matrix.name }}.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-${{ matrix.name }}
+          path: party-street-${{ matrix.name }}.zip
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    needs: desktop
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: desktop-*
+          path: zips
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" zips/*.zip --verify-tag --title "Party Street $TAG" --generate-notes
