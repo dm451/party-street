@@ -4,7 +4,7 @@ On macOS, Windows or Linux, extract **[Party Street.zip](dist/Party%20Street.zip
 
 ## Desktop packages
 
-Extract the archive for your computer and keep its files together. The apps are unsigned. The macOS apps have not been notarized. If your operating system blocks an app, the browser ZIP runs the same campaign.
+Extract the archive for your computer and keep its files together. The apps are not signed with a paid developer certificate, so Windows and macOS warn on first launch. The macOS apps have not been notarized. If your operating system blocks an app, the browser ZIP runs the same campaign.
 
 | Platform | Archive in `releases/` | Launch |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Progress lives in browser storage. Continue resumes dialogue or restarts the cur
 
 From this checkout, with uv and just installed, use the following commands.
 
-- `just desktop` builds the game and packages the four Electron apps. It needs Node.js 22.12 or newer, npm, Python 3 and network access for dependencies. To package just one target after building, run `cd desktop && npm ci --ignore-scripts && npm run build -- linux-x64`, substituting the target from the table.
+- `just desktop` builds the game and packages the four Electron apps. It needs Node.js 22.12 or newer, npm, Python 3 and network access for dependencies. To package just one target after building, run `cd desktop && npm ci --ignore-scripts && npm run build -- linux-x64`, substituting the target from the table. Mac apps packaged on Linux or Windows will not open, because only a Mac can sign them; use the ones from a GitHub release.
 - `just build` packages the HTML and ZIP under `dist/`.
 - `just play` rebuilds and serves the game at [localhost](http://127.0.0.1:7782/Party%20Street.html) on the local machine.
 - `just test` builds and runs a Playwright route on normal difficulty, from the main menu to the ending. Set CHROMIUM to the browser executable if needed.
