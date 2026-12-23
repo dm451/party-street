@@ -21,9 +21,17 @@ try {
     console.log("Building", target);
     const [path] = await packager({
       dir, platform, arch, electronVersion: "45.8.2",
+      icon: resolve(platform === "darwin" ? "icon.icns" : "icon.ico"),
       name: "Party Street", appBundleId: "game.partystreet.desktop",
       out: resolve("../releases"), overwrite: true, prune: false,
     });
+    if (platform === "darwin") {
+      // Adding the game breaks the signature Electron ships with, and macOS then
+      // calls the app damaged. Only a Mac can sign it again.
+      if (process.platform === "darwin")
+        execFileSync("codesign", ["--force", "--deep", "--sign", "-", join(path, "Party Street.app")], { stdio: "inherit" });
+      else console.warn("WARNING: built without a Mac, so macOS will refuse to open this app. Use the GitHub release build.");
+    }
     execFileSync("python3", ["archive.py", path], { stdio: "inherit" });
   }
 } finally {

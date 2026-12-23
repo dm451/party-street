@@ -7,6 +7,7 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+  workflow_dispatch: # builds and checks the desktop apps without releasing them
 
 permissions:
   contents: read
@@ -36,7 +37,7 @@ jobs:
           path: public
           retention-days: 7
       - uses: actions/upload-artifact@v7
-        if: github.ref_type == 'tag'
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         with:
           name: game
           path: dist/Party Street.zip
@@ -45,7 +46,7 @@ jobs:
 
   website:
     needs: build
-    if: github.ref_type == 'branch'
+    if: github.ref_type == 'branch' && github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -66,16 +67,16 @@ jobs:
 
   desktop:
     needs: build
-    if: github.ref_type == 'tag'
-    runs-on: ubuntu-24.04
+    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
       matrix:
         include:
-          - { target: win32-x64, name: windows }
-          - { target: darwin-arm64, name: mac-apple-silicon }
-          - { target: darwin-x64, name: mac-intel }
-          - { target: linux-x64, name: linux }
+          - { target: win32-x64, name: windows, os: ubuntu-24.04 }
+          - { target: darwin-arm64, name: mac-apple-silicon, os: macos-15 }
+          - { target: darwin-x64, name: mac-intel, os: macos-15-intel }
+          - { target: linux-x64, name: linux, os: ubuntu-24.04 }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -87,6 +88,25 @@ jobs:
           path: dist
       - run: npm ci --ignore-scripts && npm run build -- ${{ matrix.target }}
         working-directory: desktop
+      - name: Check the Mac app is signed and starts
+        if: runner.os == 'macOS'
+        run: |
+          mkdir check && ditto -xk "releases/Party Street-${{ matrix.target }}.zip" check
+          app="$(find check -maxdepth 2 -name '*.app')"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          "$app/Contents/MacOS/Party Street" > app.log 2>&1 &
+          pid=$!
+          sleep 20
+          screencapture -x app.png || true
+          cat app.log
+          kill "$pid"
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'macOS'
+        with:
+          name: screenshot-${{ matrix.name }}
+          path: app.png
+          if-no-files-found: ignore
+          retention-days: 7
       - run: mv "releases/Party Street-${{ matrix.target }}.zip" "party-street-${{ matrix.name }}.zip"
       - uses: actions/upload-artifact@v7
         with:
@@ -97,6 +117,7 @@ jobs:
 
   release:
     needs: desktop
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
