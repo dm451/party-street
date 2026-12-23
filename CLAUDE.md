@@ -20,6 +20,18 @@ A top-down RPG built on the Hunny engine. This repo holds the game only:
   area you were given (a map, a questline) and do not rewrite what another
   agent is working on. There are no worktrees for game content.
 
+## Repos and publishing
+
+- `origin` (`dm451/party-street`) is **public** and holds only the clean
+  history that starts at v1.0.0. Local `attempt-3` pushes to its `main`.
+- `archive` (`dm451/party-street-archive`) is private and holds everything
+  before that, including RPG Maker's commercial art. Never push `main`,
+  `attempt-1`, `fable` or `attempt-3-archive` to `origin`, and never merge
+  them into `attempt-3`.
+- Each push to `main` deploys https://partystreetgame.party. To update the
+  desktop downloads as well, push a version tag:
+  `git tag v1.1.0 && git push origin v1.1.0`.
+
 ## The engine variant
 
 This game builds against the `party-street-attempt-3` branch of Hunny, not `main`. If the
