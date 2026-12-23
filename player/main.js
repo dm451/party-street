@@ -67,6 +67,7 @@ function input(k, on, source = "touch") {
 }
 addEventListener("keydown", (e) => {
   if (credits.open) return;
+  if (mode === "movie") filmHint = FILM_HINT;
   let k = bindings[e.code];
   if (!k) return;
   e.preventDefault();
@@ -97,6 +98,22 @@ for (let button of document.querySelectorAll("[data-key]")) {
     button.classList.remove("on");
   };
 }
+// Tapping anywhere on the film shows the button, which has to be held.
+document.querySelector("main").addEventListener("pointerdown", () => {
+  if (mode === "movie") filmHint = FILM_HINT;
+});
+const skipButton = $("#skip");
+skipButton.onpointerdown = (e) => {
+  e.preventDefault();
+  padMode = false;
+  skipButton.setPointerCapture(e.pointerId);
+  input("a", true);
+};
+skipButton.onpointerup =
+  skipButton.onpointercancel =
+  skipButton.onlostpointercapture =
+    () => input("a", false);
+skipButton.oncontextmenu = (e) => e.preventDefault();
 let hits = [];
 canvas.onpointerdown = (e) => {
   padMode = false;
@@ -166,7 +183,8 @@ function pause() {
   if (mode === "movie") {
     if (paused) {
       paused = false;
-      video.hidden = $("#skip").hidden = false;
+      video.hidden = false;
+      filmHint = 0;
       playFilm();
       return;
     }
@@ -335,7 +353,7 @@ function options() {
   return [
     ...(save.cue ? [["Continue", () => enter(save.cue, save.progress)]] : []),
     ["New game", () => (save.cue ? list("confirm") : startIntro())],
-    ...(save.furthest >= 24 ? [["Arcade", () => list("arcade")]] : []),
+    ...(save.done ? [["Arcade", () => list("arcade")]] : []),
     ...(save.done ? [["Soundtrack", () => list("soundtrack")]] : []),
     ["Settings", () => list("settings")],
   ];
@@ -615,14 +633,18 @@ function update() {
     // Only allow holding Z (action 'a') to skip; arm once released so the tap that entered cue 64 doesn't skip.
     if (!k.a) filmArmed = true;
     filmSkip = filmArmed && k.a ? filmSkip + 1 : 0;
+    // The hint stays away until a button is pressed, then fades out again.
+    if (filmSkip || Object.keys(tap).length) filmHint = FILM_HINT;
+    else if (filmHint) filmHint--;
     const btn = $("#skip");
+    btn.hidden = !filmHint;
     if (filmSkip > 0) {
-      const filled = Math.min(5, Math.ceil((filmSkip / 45) * 5));
+      const filled = Math.min(5, Math.ceil((filmSkip / FILM_HOLD) * 5));
       btn.textContent = "Skipping  " + "■".repeat(filled) + "□".repeat(5 - filled);
     } else {
-      btn.textContent = controls("Hold Z to skip");
+      btn.textContent = skipHint();
     }
-    if (filmSkip >= 45) finishFilm();
+    if (filmSkip >= FILM_HOLD) finishFilm();
     return;
   }
   if (mode === "talk") {
@@ -780,7 +802,7 @@ async function boot() {
   video.preload = "auto";
   video.playsInline = true;
   video.onerror = () => {
-    $("#skip").textContent = controls("Hold Z to skip");
+    $("#skip").textContent = skipHint();
   };
   title();
   let last = performance.now(),

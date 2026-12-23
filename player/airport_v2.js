@@ -489,7 +489,6 @@ function spawnV2Wave(q, gate, second = false) {
     );
     e.ranged = type === "r";
   });
-  sound("sting");
   notice(
     q,
     second

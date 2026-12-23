@@ -26,7 +26,7 @@
       if (video.hidden || cue !== 64 || sequence.at(-2) !== 62)
         throw Error("film placement");
       tick();
-      for (let i = 0; i < 46; i++) tick({ a: true });
+      for (let i = 0; i <= FILM_HOLD; i++) tick({ a: true });
       continue;
     }
     if (mode !== "brief") throw Error("unexpected scene " + mode + " " + cue);

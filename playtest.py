@@ -112,6 +112,38 @@ with sync_playwright() as pw:
         Object.assign(save,before);persist();title();
       }
     }""")
+    # The film's skip hint waits for a button, and skipping takes a 1.5 second hold.
+    assert E("""()=>{
+      const skip=document.querySelector('#skip');
+      const run=(n)=>{for(let i=0;i<n;i++)update();};
+      clearInputs();enter(64);run(120);
+      if(mode!=='movie' || !skip.hidden)return false;
+      pressed.r=true;run(1);
+      if(skip.hidden)return false;
+      run(200);
+      if(!skip.hidden)return false;
+      input('a',true);input('a',false);run(5);
+      if(skip.hidden || mode!=='movie')return false;
+      skip.click();run(1);
+      if(mode!=='movie')return false;
+      input('a',true);run(80);input('a',false);run(1);
+      if(mode!=='movie' || filmSkip)return false;
+      input('a',true);run(89);
+      if(mode!=='movie')return false;
+      run(1);
+      const skipped=mode!=='movie' && skip.hidden;
+      clearInputs();title();
+      return skipped;
+    }""")
+    # Arcade waits for the ending, however far the story has gone.
+    assert E("""()=>{
+      const done=save.done,furthest=save.furthest;
+      const listed=()=>{title();return options().some(([n])=>n==='Arcade');};
+      save.furthest=552;save.done=false;const early=listed();
+      save.done=true;const late=listed();
+      Object.assign(save,{done,furthest});persist();
+      return !early && late;
+    }""")
     # Briefings reject carried input, and the leader swaps places with a companion.
     assert E("""()=>{
       for (let [id,first,lead] of [[24,'gianni','dylan'],[290,'dylan','missy']]){

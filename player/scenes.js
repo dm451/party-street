@@ -103,7 +103,11 @@ let knockBeat = 0,
   endStep = 0,
   introTime = 0,
   filmSkip = 0,
-  filmArmed = false;
+  filmArmed = false,
+  filmHint = 0;
+// Frames Z must be held to skip the film, and frames the hint stays up.
+const FILM_HOLD = 90,
+  FILM_HINT = 180;
 let mode = "title",
   cue = 0,
   time = 0,
@@ -247,8 +251,9 @@ function enter(id, progress = {}) {
     mode = "movie";
     filmSkip = 0;
     filmArmed = false;
+    filmHint = 0;
     score("");
-    video.hidden = $("#skip").hidden = false;
+    video.hidden = false;
     video.currentTime = 0;
     playFilm();
     return;
@@ -322,8 +327,13 @@ function advanceTalk() {
     if (!knockBeat) knockBeat = 1;
   } else if (time > 6) next();
 }
+function skipHint() {
+  return !padMode && matchMedia("(pointer: coarse)").matches
+    ? "Hold to skip"
+    : controls("Hold Z to skip");
+}
 function playFilm() {
-  $("#skip").textContent = controls("Hold Z to skip");
+  $("#skip").textContent = skipHint();
   video.muted = mute;
   video.volume = 0.8;
   video.play().catch(() => {
@@ -344,7 +354,6 @@ function finishFilm() {
   }
 }
 video.onended = finishFilm;
-$("#skip").onclick = finishFilm;
 function vignette() {
   let grad = g.createRadialGradient(400, 217, 130, 400, 217, 491);
   grad.addColorStop(0, "#19162b00");
