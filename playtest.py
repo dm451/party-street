@@ -88,6 +88,30 @@ with sync_playwright() as pw:
       const decor=map.layers.find(l=>l.name==='decor').tiles;
       return decor[3*map.w+12]===1269 && decor[4*map.w+12]===1289;
     }""")
+    # Skipping a section is a setting that only exists after the ending.
+    assert E("""()=>{
+      const before={done:save.done,skip:save.skip};
+      const names=()=>options().map(([n])=>n);
+      const offered=()=>{
+        const seen=[];
+        for(const m of ['game','talk','lost']){
+          mode=m;paused=m!=='lost';menuKind='';seen.push(names().includes('Skip section'));
+        }
+        return seen.join();
+      };
+      const row=()=>{menuKind='settings';return options().find(([n])=>/^Skip/.test(n));};
+      try{
+        enter(24);
+        save.done=false;save.skip=true;
+        if(offered()!=='false,false,false' || row())return false;
+        save.done=true;save.skip=false;
+        if(offered()!=='false,false,false' || !/Off$/.test(row()[0]))return false;
+        row()[1]();
+        return /On$/.test(row()[0]) && offered()==='true,true,true' && JSON.parse(localStorage.getItem(key)).skip===true;
+      } finally {
+        Object.assign(save,before);persist();title();
+      }
+    }""")
     # Briefings reject carried input, and the leader swaps places with a companion.
     assert E("""()=>{
       for (let [id,first,lead] of [[24,'gianni','dylan'],[290,'dylan','missy']]){

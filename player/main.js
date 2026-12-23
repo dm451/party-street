@@ -208,6 +208,10 @@ function restart() {
   if (state?.expired) p.left = state.returnMode ? sprintTime() : 8 * 3600;
   enter(cue, p);
 }
+// A setting that appears once the story has been finished.
+function canSkip() {
+  return !!(save.done && save.skip);
+}
 function skipSection() {
   if (mode === "movie") {
     finishFilm();
@@ -292,6 +296,17 @@ function options() {
           }
         },
       ],
+      ...(save.done
+        ? [
+            [
+              "Skip sections   " + (save.skip ? "On" : "Off"),
+              () => {
+                save.skip = !save.skip;
+                persist();
+              },
+            ],
+          ]
+        : []),
       ["Fullscreen", fullscreen],
       ["Back", () => list("")],
     ];
@@ -306,14 +321,14 @@ function options() {
           restart();
         },
       ],
-      ["Skip section", skipSection],
+      ...(canSkip() ? [["Skip section", skipSection]] : []),
       ["Main menu", title],
     ];
   if (paused)
     return [
       ["Resume", pause],
       ...(mode === "game" ? [["Retry", restart]] : []),
-      ["Skip section", skipSection],
+      ...(canSkip() ? [["Skip section", skipSection]] : []),
       ["Settings", () => list("settings")],
       ["Main menu", title],
     ];
@@ -724,7 +739,8 @@ function draw() {
     logo(228, 44);
     mid("THE END", 610, 150, gold, 34);
     mid("A game by Dylan & Missy", 610, 200, paper, 19);
-    mid("★  Arcade & Jukebox unlocked  ★", 610, 246, mint, 14);
+    mid("★  Arcade & Jukebox unlocked  ★", 610, 234, mint, 14);
+    mid("Skip sections: now in Settings", 610, 254, mint, 14);
     mid(controls("Z   Main menu"), 610, 285, paper, 16);
     return;
   }
