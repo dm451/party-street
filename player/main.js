@@ -699,7 +699,7 @@ function update() {
     if (!state.chart && !(cue === 290 && (k.c || state.showMap)))
       tickGame(state, k, tap);
   } else if (mode === "end" && time > 26 && tap.a) {
-    if (endStep < 2) {
+    if (endStep < 1) {
       endStep++;
       time = 0;
       sound("bell");
@@ -742,18 +742,10 @@ function draw() {
   }
   if (mode === "end") {
     skyline();
-    if (endStep < 2) {
+    if (endStep < 1) {
       rect(0, 0, W, H, "#0e0b22aa");
       box(140, 152, 520, 176, ink, gold);
-      if (endStep === 0) {
-        mid("Thanks for playing Party Street!", 400, 224, paper, 23);
-      } else {
-        mid("Merry Christmas, Gianni.", 400, 224, gold, 27);
-        for (let i = 0; i < 6; i++) {
-          let a = now / 36 + i * 1.05;
-          star(400 + Math.cos(a) * 215, 224 + Math.sin(a) * 58, i % 2 ? mint : gold, 3.5);
-        }
-      }
+      mid("Thanks for playing Party Street!", 400, 224, paper, 23);
       if (time > 26) mid(controls("Z   Continue"), 400, 290, blue, 15);
       return;
     }
